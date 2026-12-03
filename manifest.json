@@ -3,7 +3,7 @@
   "name": "__MSG_appName__",
   "short_name": "spoti-pl",
   "description": "__MSG_appDescription__",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "default_locale": "pl",
   "minimum_chrome_version": "116",
   "icons": {
