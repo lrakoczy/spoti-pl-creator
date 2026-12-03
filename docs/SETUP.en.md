@@ -18,7 +18,11 @@ problem has a "How to fix this" button that opens the right section of this guid
 
 ## 1. Installation
 
-You need [Node.js](https://nodejs.org) 20 or newer.
+**From a ready package** (a `spoti-pl-creator-<version>.zip` file, no Node.js needed): unzip it somewhere you
+will keep the folder (Chrome loads the extension from it every time it starts). The folder has an `INSTALL.txt`
+with a short version of this guide.
+
+**From source:** you need [Node.js](https://nodejs.org) 20 or newer.
 
 ```
 npm install
@@ -28,7 +32,8 @@ npm run build
 Then in Chrome:
 
 1. Open `chrome://extensions` and turn on **Developer mode** (top right).
-2. Click **Load unpacked** and select the `dist` folder of this repository.
+2. Click **Load unpacked** and select the extension's folder: the unzipped folder from the package, or the
+   `dist` folder of the repository.
 3. Pin the extension's icon to the toolbar (puzzle icon → pin next to "spoti-pl").
 
 After installation the settings page opens with the checklist.
@@ -40,6 +45,13 @@ don't generate a new one (`--force`) without a reason: the ID would change and b
 updating.
 
 After changing the code: `npm run build`, then the reload button on the extension in `chrome://extensions`.
+Updating from a package: replace the folder's contents with the new version and click reload. Don't remove the
+extension: removing it deletes its settings and the Spotify sign-in.
+
+**A package for someone else:** `npm run package` builds the extension and creates
+`release/spoti-pl-creator-<version>.zip`. The extension ID is the same for everyone, so the commands in this guide
+fit every install. With `SPOTIFY_CLIENT_ID=<Client ID> npm run package` the package has your Spotify app's Client
+ID built in (see [Spotify](#spotify-shared)).
 
 <a id="model"></a>
 
@@ -189,6 +201,14 @@ Common errors in the sign-in window:
 | `INVALID_CLIENT: Invalid redirect URI` | the Redirect URI in the Dashboard differs from the extension's (check the trailing slash and the ID) |
 | `INVALID_CLIENT: Invalid client` | wrong Client ID in the extension's settings |
 | error 403 when searching or creating a playlist | your account is not added under *User Management*, or the app's owner has no Premium |
+
+<a id="spotify-shared"></a>
+
+**One Spotify app for a few people.** Instead of everyone creating an app, you can give others a package with your
+app's Client ID built in (`SPOTIFY_CLIENT_ID=<Client ID> npm run package`). Add each person under *User Management*
+(name and e-mail of their Spotify account). In *Development Mode* that is at most 5 people per app. The Client ID is
+not a secret (sign-in uses PKCE, no Client Secret). Everyone signs in with their own account, and the playlists are
+created on it. The built-in Client ID can be changed in the extension's settings.
 
 <a id="usage"></a>
 

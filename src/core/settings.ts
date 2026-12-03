@@ -28,7 +28,7 @@ export const PROVIDER_DEFAULTS: Record<Provider, { baseUrl: string; model: strin
 export const DEFAULT_SETTINGS: Settings = {
   version: 1,
   llm: { provider: "ollama", ...PROVIDER_DEFAULTS.ollama, apiKey: "", think: false },
-  spotify: { clientId: "", market: "PL" },
+  spotify: { clientId: __DEFAULT_SPOTIFY_CLIENT_ID__, market: "PL" },
   playlistPublic: false,
   trustedHosts: [],
 };

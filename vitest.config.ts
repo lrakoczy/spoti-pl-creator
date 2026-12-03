@@ -12,5 +12,6 @@ export default defineConfig({
       },
     },
   ],
+  define: { __DEFAULT_SPOTIFY_CLIENT_ID__: JSON.stringify("") },
   test: { globals: true, environment: "node", include: ["src/test/**/*.test.ts"] },
 });

@@ -10,6 +10,14 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const watch = process.argv.includes("--watch");
 
+// Optional: a Spotify Client ID built in as the default (for a package you give to others, see scripts/package.mjs).
+// It is not a secret (sign-in uses PKCE), but each person must be added under User Management in your Spotify app.
+const defaultClientId = (process.env.SPOTIFY_CLIENT_ID ?? "").trim();
+if (defaultClientId && !/^[0-9a-f]{32}$/i.test(defaultClientId)) {
+  console.error(`SPOTIFY_CLIENT_ID does not look like a Spotify Client ID (32 hex characters): ${defaultClientId}`);
+  process.exit(1);
+}
+
 const common = {
   bundle: true,
   target: "chrome116",
@@ -20,6 +28,7 @@ const common = {
   sourcemap: watch ? "inline" : false,
   minify: !watch,
   legalComments: "none",
+  define: { __DEFAULT_SPOTIFY_CLIENT_ID__: JSON.stringify(defaultClientId) },
 };
 
 const builds = [
@@ -64,5 +73,5 @@ if (watch) {
   console.log("watching… (static files and docs are copied only at start)");
 } else {
   await Promise.all(builds.map((b) => esbuild.build(b)));
-  console.log(`built → ${dist}`);
+  console.log(`built → ${dist}${defaultClientId ? " (with a default Spotify Client ID)" : ""}`);
 }

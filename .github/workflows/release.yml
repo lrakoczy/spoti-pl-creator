@@ -1,0 +1,55 @@
+# Publishes a GitHub Release with the packed extension (release/spoti-pl-creator-<version>.zip)
+# when a version tag is pushed:  npm version patch && git push --follow-tags
+#
+# Optional repository variable SPOTIFY_CLIENT_ID (Settings → Secrets and variables → Actions → Variables):
+# builds your Spotify app's Client ID into the package. It is not a secret (sign-in uses PKCE).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - run: npm ci
+
+      - name: Tag matches manifest.json and package.json
+        run: |
+          v="$(node -p 'require("./manifest.json").version')"
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME, but manifest.json has version $v (use npm version to bump both)"
+            exit 1
+          fi
+
+      - run: npm run typecheck
+      - run: npm test
+
+      - name: Package
+        run: npm run package
+        env:
+          SPOTIFY_CLIENT_ID: ${{ vars.SPOTIFY_CLIENT_ID }}
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip="release/spoti-pl-creator-${GITHUB_REF_NAME#v}.zip"
+          cat > notes.md <<NOTES
+          **Instalacja / Installation:** pobierz \`$(basename "$zip")\`, rozpakuj i w \`chrome://extensions\`
+          (tryb dewelopera) wybierz „Załaduj rozpakowane”. Szczegóły w \`INSTALL.txt\` w paczce.
+          Download the zip, unzip it and load the folder via "Load unpacked" in \`chrome://extensions\`
+          (Developer mode). See \`INSTALL.txt\` inside.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" "$zip" --title "$GITHUB_REF_NAME" --notes-file notes.md --generate-notes

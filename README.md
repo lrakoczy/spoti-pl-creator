@@ -34,6 +34,16 @@ npm run build
 
 Then `chrome://extensions` → Developer mode → **Load unpacked** → the `dist` folder.
 
+**Giving it to someone else** (no Node.js or Chrome Web Store on their side): `npm run package` creates
+`release/spoti-pl-creator-<version>.zip` with the built extension and an `INSTALL.txt` (Polish and English).
+They unzip it and load the folder the same way. With `SPOTIFY_CLIENT_ID=<your Client ID> npm run package` your
+Spotify app's Client ID is built in, so they don't need their own Spotify app: add each of them under
+*User Management* in your app (Development Mode allows 5 people).
+
+Ready packages are published under the repository's **Releases** (built by GitHub Actions for every version tag).
+To build your Client ID into them, set the repository variable `SPOTIFY_CLIENT_ID`
+(Settings → Secrets and variables → Actions → Variables).
+
 The full guide covers Ollama's `OLLAMA_ORIGINS`, the Spotify Developer Dashboard and the fixed extension ID.
 It is also bundled in the extension as its help page:
 [docs/SETUP.en.md](docs/SETUP.en.md) · [po polsku: docs/SETUP.pl.md](docs/SETUP.pl.md).
@@ -49,6 +59,8 @@ The extension's ID is `lgkhhambcnbgmdifgnhemdjphbehiamp` (fixed by the public ke
 | `npm test` | unit tests (Vitest) |
 | `LIVE=1 npx vitest run src/test/live.test.ts` | real extraction with a local Ollama; needs the article text in `src/test/fixtures/listopad_2026.txt` (not in git) |
 | `npm run typecheck` | TypeScript |
+| `npm version patch` (or `minor`, `1.0.0`…) | bump the version in `package.json` and `manifest.json`, commit and tag; `git push --follow-tags` then publishes a GitHub Release with the zip (`.github/workflows/release.yml`) |
+| `npm run package` | build and pack into `release/spoti-pl-creator-<version>.zip` (`SPOTIFY_CLIENT_ID=…` to build in a Client ID) |
 | `npm run gen-key` | print the extension ID (`--force` makes a new key and changes the ID) |
 
 Layout: `src/core` (extraction, matching, Spotify, settings: no UI), `src/sidepanel`, `src/options`,

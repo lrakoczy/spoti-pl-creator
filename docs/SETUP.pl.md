@@ -18,7 +18,11 @@ i przy każdym problemie ma przycisk „Jak to naprawić?”, który prowadzi do
 
 ## 1. Instalacja
 
-Potrzebujesz [Node.js](https://nodejs.org) 20 lub nowszego.
+**Z gotowej paczki** (plik `spoti-pl-creator-<wersja>.zip`, bez Node.js): rozpakuj ją w miejsce, z którego
+folderu nie usuniesz (Chrome wczytuje wtyczkę z niego przy każdym uruchomieniu). W folderze jest `INSTALL.txt`
+ze skróconą instrukcją.
+
+**Ze źródeł:** potrzebujesz [Node.js](https://nodejs.org) 20 lub nowszego.
 
 ```
 npm install
@@ -28,7 +32,8 @@ npm run build
 Potem w Chrome:
 
 1. Otwórz `chrome://extensions` i włącz **Tryb dewelopera** (prawy górny róg).
-2. Kliknij **Załaduj rozpakowane** i wskaż katalog `dist` w tym repozytorium.
+2. Kliknij **Załaduj rozpakowane** i wskaż folder wtyczki: rozpakowany folder z paczki albo katalog `dist`
+   w repozytorium.
 3. Przypnij ikonę wtyczki do paska (ikona puzzla → pinezka przy „spoti-pl”).
 
 Po instalacji otworzy się strona ustawień z listą kontrolną.
@@ -40,6 +45,13 @@ Aktualne ID widać na stronie ustawień (sekcja „O wtyczce”) i w `chrome://e
 poprawić obie konfiguracje.
 
 Po zmianach w kodzie: `npm run build`, potem przycisk odświeżania przy wtyczce w `chrome://extensions`.
+Aktualizacja z paczki: zastąp zawartość folderu nową wersją i kliknij odświeżanie. Nie usuwaj wtyczki,
+bo usunięcie kasuje jej ustawienia i logowanie do Spotify.
+
+**Paczka dla innej osoby:** `npm run package` buduje wtyczkę i tworzy `release/spoti-pl-creator-<wersja>.zip`.
+ID wtyczki jest u wszystkich takie samo, więc polecenia z tej instrukcji pasują do każdej instalacji.
+Z `SPOTIFY_CLIENT_ID=<Client ID> npm run package` w paczce będzie wpisany Client ID Twojej aplikacji Spotify
+(zobacz [Spotify](#spotify-shared)).
 
 <a id="model"></a>
 
@@ -189,6 +201,14 @@ Częste błędy w oknie logowania:
 | `INVALID_CLIENT: Invalid redirect URI` | Redirect URI w Dashboard różni się od adresu wtyczki (sprawdź ukośnik na końcu i ID) |
 | `INVALID_CLIENT: Invalid client` | zły Client ID w ustawieniach wtyczki |
 | błąd 403 przy szukaniu lub tworzeniu playlisty | Twoje konto nie jest dodane w *User Management* albo właściciel aplikacji nie ma Premium |
+
+<a id="spotify-shared"></a>
+
+**Jedna aplikacja Spotify dla kilku osób.** Zamiast zakładać aplikację każdemu, możesz dać innym paczkę
+z wpisanym Client ID Twojej aplikacji (`SPOTIFY_CLIENT_ID=<Client ID> npm run package`). Każdą osobę dodajesz
+wtedy w *User Management* (imię i e-mail jej konta Spotify). W *Development Mode* to najwyżej 5 osób na aplikację.
+Client ID nie jest tajny (logowanie używa PKCE, bez Client Secret). Każdy loguje się własnym kontem, a playlisty
+powstają na jego koncie. Wpisany Client ID można zmienić w ustawieniach wtyczki.
 
 <a id="usage"></a>
 

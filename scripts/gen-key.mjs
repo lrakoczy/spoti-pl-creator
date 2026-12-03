@@ -1,19 +1,15 @@
 // Gives the unpacked extension a stable ID: writes the public key into manifest.json ("key")
 // and the private key into key.pem (git-ignored; needed only to pack a .crx).
 // The ID matters because it is part of OLLAMA_ORIGINS and of the Spotify Redirect URI.
-import { createHash, generateKeyPairSync } from "node:crypto";
+import { generateKeyPairSync } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { extensionIdFromKey } from "./ext-id.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const manifestPath = join(root, "manifest.json");
 const manifest = JSON.parse(readFileSync(manifestPath, "utf-8"));
-
-export function extensionIdFromKey(base64Der) {
-  const hash = createHash("sha256").update(Buffer.from(base64Der, "base64")).digest("hex").slice(0, 32);
-  return [...hash].map((h) => String.fromCharCode("a".charCodeAt(0) + parseInt(h, 16))).join("");
-}
 
 if (manifest.key && !process.argv.includes("--force")) {
   console.log(`manifest.json already has a key. Extension ID: ${extensionIdFromKey(manifest.key)}`);

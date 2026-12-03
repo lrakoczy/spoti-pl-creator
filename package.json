@@ -10,7 +10,9 @@
     "watch": "node scripts/build.mjs --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "gen-key": "node scripts/gen-key.mjs"
+    "gen-key": "node scripts/gen-key.mjs",
+    "package": "node scripts/package.mjs",
+    "version": "node scripts/sync-version.mjs && git add manifest.json"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
