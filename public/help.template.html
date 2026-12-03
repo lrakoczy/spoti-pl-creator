@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{lang}}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>spoti-pl – setup</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      .doc { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.6; }
+      .doc h1 { font-size: 24px; margin: 0 0 12px; }
+      .doc h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+      .doc h3 { font-size: 16px; margin: 20px 0 6px; }
+      .doc pre { position: relative; margin: 8px 0; }
+      .doc pre button { position: absolute; top: 4px; right: 4px; }
+      .doc table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin: 8px 0; }
+      .doc th, .doc td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; vertical-align: top; }
+      .doc blockquote { margin: 8px 0; padding: 6px 12px; background: var(--warn-soft); border-radius: 8px; }
+      .doc li { margin: 2px 0; }
+      .langswitch { float: right; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <main class="doc">{{content}}</main>
+    <script type="module" src="help.js"></script>
+  </body>
+</html>

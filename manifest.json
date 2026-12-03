@@ -1,0 +1,58 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_appName__",
+  "short_name": "spoti-pl",
+  "description": "__MSG_appDescription__",
+  "version": "0.1.0",
+  "default_locale": "pl",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "__MSG_actionTitle__",
+    "default_icon": {
+      "16": "icons/16.png",
+      "48": "icons/48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_page": "options.html",
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      }
+    }
+  },
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "storage",
+    "identity",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://api.spotify.com/*",
+    "https://accounts.spotify.com/*"
+  ],
+  "optional_host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxJ600BXHQbx7PmJ7r4PWtap4Tb6JfVTOuf2MpCbiL2Bvm1MaAB6JvOz776hrMLLfJsrTcqnp1m0YgX3o7K86aq68ZKGicX5CxTTyrf+D2ZK6AfXiqvFw2Iw67Fwn4T25Mg2rG2FKWreYLlaG28WtZbeb147d7QMGUm4gOr6TJCTX/wC1ClZGog0wGkuN/gPGkbLaTvC78CusGILKm1sSmtOyM71r8CAlahXe5K6OTOiAmIBkUV2YRMI/D0MzYJKcedmCb7Oux9JBR8iQHMYae9TXMWO6IRrfjqwqMeg3Fm+9z19EiVG53t2eE70l0/Jdn4bmmx6a70KXXo/Gitk46wIDAQAB"
+}

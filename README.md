@@ -1,66 +1,74 @@
 # spoti-pl-creator
 
-Give it a link to an article (e.g. from Gazeta Wyborcza) and it finds the albums mentioned in the text and
-creates a Spotify playlist on your account with their full contents.
+A Chrome extension that finds the albums mentioned in an article (e.g. a monthly roundup on Gazeta Wyborcza)
+and turns them into a Spotify playlist with their full contents.
 
-```
-uv run spoti-pl "https://wyborcza.pl/7,113768,33160584,....html"
-```
+Open the article, click the extension's icon, then **Read this page** → **Find albums** → **Create playlist**.
 
 ## How it works
 
-1. **Fetching the article** – for wyborcza.pl the program logs in by itself (Playwright, credentials from `.env`)
-   and keeps the session in `.secrets/wyborcza_state.json`. It logs in again only when it detects a paywall.
-   Other sites: a plain download plus content extraction (`trafilatura`).
-2. **Album extraction** – a local Ollama model (default `qwen3:14b`) returns a list of
-   `artist / album / quote / confidence` in an enforced JSON format. Every quote is checked against the text:
-   entries whose quote is not found in the article, or with low confidence, are deselected by default.
-3. **Spotify matching** – search plus name comparison (ignoring diacritics and suffixes such as "Deluxe",
-   and also trying the part of a title after a colon, e.g. "Series Part 3: Title" → "Title").
-   Albums embedded in the article as Spotify players take priority.
-4. **Confirmation** – a table of matches; toggle entries by number, Enter creates the (private) playlist.
+1. **Reading the page, only on request.** The extension has no standing access to any site. Clicking its icon
+   (or Alt+Shift+P, or the context-menu item) gives it temporary access to the current tab, and the article is
+   read only when you click **Read this page**. It reads the page you are already logged in to, so paywalled
+   articles you subscribe to work. Text comes from the article's JSON-LD `articleBody`, or a Readability
+   extraction. You can also send only the selected text, or paste text by hand.
+2. **Album extraction.** A language model returns `artist / album / year / quote / confidence` in an enforced
+   JSON format. Every quote is checked against the text; albums whose quote is not in the article, or with low
+   confidence, start unticked. Models: a local [Ollama](https://ollama.com) (default `qwen3:14b`, the text never
+   leaves your computer), any OpenAI-compatible server (LM Studio, llama.cpp, OpenRouter…), or Claude via the
+   Anthropic API. Before text goes to an external server, the extension asks for consent.
+3. **Spotify matching.** Search plus name comparison (ignoring diacritics and suffixes such as "Deluxe", and
+   trying the part of a title after a colon, e.g. "Series Part 3: Title" → "Title"). Albums embedded in the
+   article as Spotify players take priority.
+4. **Confirmation.** A list of matches with checkboxes, the playlist name and a public/private switch.
 
-## Setup (one-time)
+A **Readiness** checklist (side panel and settings page) shows what is not set up yet and how to fix it, with
+ready-to-copy commands.
 
-1. `uv sync` (with the Claude backend: `uv sync --extra claude`), then `uv run playwright install chromium`.
-2. `ollama pull qwen3:14b`
-3. A Spotify app at <https://developer.spotify.com/dashboard>:
-   - Redirect URI: `http://127.0.0.1:8888/callback` (Spotify does not accept `localhost`),
-   - API: Web API,
-   - under *User Management* add your Spotify e-mail. Development Mode requires a Premium account for the app owner.
-4. Fill in `.env` (template: `.env.example`): `WYBORCZA_LOGIN`, `WYBORCZA_PASSWORD`, `SPOTIPY_CLIENT_ID`,
-   `SPOTIPY_CLIENT_SECRET`. On the first run your browser will ask for Spotify consent.
+## Setup
 
-## Options
+```
+npm install
+npm run build
+```
 
-| Option | Effect |
+Then `chrome://extensions` → Developer mode → **Load unpacked** → the `dist` folder.
+
+The full guide covers Ollama's `OLLAMA_ORIGINS`, the Spotify Developer Dashboard and the fixed extension ID.
+It is also bundled in the extension as its help page:
+[docs/SETUP.en.md](docs/SETUP.en.md) · [po polsku: docs/SETUP.pl.md](docs/SETUP.pl.md).
+
+The extension's ID is `lgkhhambcnbgmdifgnhemdjphbehiamp` (fixed by the public key in `manifest.json`).
+
+## Development
+
+| Command | What it does |
 |---|---|
-| `--dry-run` | show matches, do not create the playlist |
-| `--extract-only` | only the list of albums from the text (no Spotify) |
-| `--think` | qwen3 thinking mode: same result on the test article, about 2× slower |
-| `--backend claude` | extraction via the Claude API (`ANTHROPIC_API_KEY`) – for comparison |
-| `--model M` | a different Ollama model, e.g. `--model qwen2.5:3b` |
-| `--text-file F` | text from a file (`-` = stdin) instead of fetching |
-| `--name N`, `--public`, `-y` | playlist name, public playlist, no confirmation prompt |
-| `--login-headed` | log in to Wyborcza in a visible window (when a CAPTCHA / 2FA shows up) |
-| `--relogin` | force a new login |
+| `npm run build` | build into `dist/` |
+| `npm run watch` | rebuild on changes (reload the extension in `chrome://extensions` afterwards) |
+| `npm test` | unit tests (Vitest) |
+| `LIVE=1 npx vitest run src/test/live.test.ts` | real extraction with a local Ollama; needs the article text in `src/test/fixtures/listopad_2026.txt` (not in git) |
+| `npm run typecheck` | TypeScript |
+| `npm run gen-key` | print the extension ID (`--force` makes a new key and changes the ID) |
+
+Layout: `src/core` (extraction, matching, Spotify, settings: no UI), `src/sidepanel`, `src/options`,
+`src/content/readPage.ts` (the script injected into a page on request), `_locales/{pl,en}` (all UI text),
+`docs/` (setup guide), `public/` (HTML, CSS, icons).
+
+The matching scores were tuned in an earlier Python version of this project (rapidfuzz);
+`src/test/golden.json` holds its results, and the tests check that the TypeScript code still gives them.
 
 ## Known limitations
 
-- **Private playlists:** Spotify's API sometimes ignores `public: false` and the playlist ends up public
-  (a known issue on Spotify's side). The program warns about it; hide the playlist manually in the app if needed.
-
-## Tests
-
-```
-uv run pytest            # fast, offline
-uv run pytest -m live -s # real models on the test article (tests/fixtures/, not in git)
-```
+- **Private playlists:** Spotify's API sometimes ignores `public: false` and the playlist ends up public (a known
+  issue on Spotify's side). The extension warns about it; hide the playlist manually in the app if needed.
+- In Spotify's *Development Mode* the app works only for accounts added under *User Management*, and its owner
+  needs Premium.
 
 ## Notes
 
-- Intended for personal use with your own Wyborcza subscription; respect the terms of the sites you fetch from.
-  The article text is not stored in the repository (`tests/fixtures/*.txt` is git-ignored).
+Intended for personal use with your own subscriptions; respect the terms of the sites you read.
+The article text is not stored anywhere, and the test article is not in the repository.
 
 ## License
 

@@ -1,0 +1,634 @@
+{
+  "appName": {
+    "message": "spoti-pl: playlist from an article",
+    "description": "Extension name shown in Chrome"
+  },
+  "appDescription": {
+    "message": "Finds the albums mentioned in an article and turns them into a Spotify playlist. Reads a page only when you ask."
+  },
+  "actionTitle": {
+    "message": "Playlist from this article"
+  },
+  "menuReadPage": {
+    "message": "Make a playlist from the albums on this page",
+    "description": "Context-menu item; clicking it reads the page"
+  },
+  "help": {
+    "message": "Help"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "setupGuide": {
+    "message": "Setup guide"
+  },
+  "loading": {
+    "message": "Loading…"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "clear": {
+    "message": "Clear"
+  },
+  "edit": {
+    "message": "Edit"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "show": {
+    "message": "Show"
+  },
+  "hide": {
+    "message": "Hide"
+  },
+  "optional": {
+    "message": "optional"
+  },
+  "copy": {
+    "message": "Copy"
+  },
+  "copied": {
+    "message": "Copied"
+  },
+  "revoke": {
+    "message": "Revoke"
+  },
+  "technicalDetails": {
+    "message": "Technical details"
+  },
+  "secondsShort": {
+    "message": "{n}s"
+  },
+  "minutesShort": {
+    "message": "{m}:{s} min"
+  },
+  "untitled": {
+    "message": "(untitled)"
+  },
+  "status_ok": {
+    "message": "OK"
+  },
+  "status_warn": {
+    "message": "warning"
+  },
+  "status_error": {
+    "message": "needs attention"
+  },
+  "status_skipped": {
+    "message": "skipped"
+  },
+  "status_checking": {
+    "message": "checking"
+  },
+  "readinessTitle": {
+    "message": "Readiness"
+  },
+  "readinessProblems": {
+    "message": "To set up: {n}"
+  },
+  "readyAll": {
+    "message": "All set · model {model} · Spotify connected"
+  },
+  "showDetails": {
+    "message": "Details"
+  },
+  "checking": {
+    "message": "Checking…"
+  },
+  "recheck": {
+    "message": "Check again"
+  },
+  "check_llmConfig": {
+    "message": "Language model: settings"
+  },
+  "check_llmPermission": {
+    "message": "Language model: access to its address"
+  },
+  "check_llmServer": {
+    "message": "Language model: server responds"
+  },
+  "check_llmModel": {
+    "message": "Language model: model is available"
+  },
+  "check_spotifyClientId": {
+    "message": "Spotify: app Client ID"
+  },
+  "check_spotifyLogin": {
+    "message": "Spotify: signed in"
+  },
+  "missing_url": {
+    "message": "server address"
+  },
+  "missing_model": {
+    "message": "model name"
+  },
+  "missing_key": {
+    "message": "API key"
+  },
+  "actionGrant": {
+    "message": "Grant access"
+  },
+  "actionSpotifyLogin": {
+    "message": "Sign in to Spotify"
+  },
+  "actionPaste": {
+    "message": "Paste the text instead"
+  },
+  "actionOpenSettings": {
+    "message": "Open settings"
+  },
+  "actionRetry": {
+    "message": "Try again"
+  },
+  "actionHowToFix": {
+    "message": "How to fix this"
+  },
+  "copyMacApp": {
+    "message": "macOS, Ollama app: run in Terminal, then quit and restart Ollama"
+  },
+  "copyTerminal": {
+    "message": "Or start the server by hand (quit the Ollama app first)"
+  },
+  "copyCommand": {
+    "message": "Command to run in a terminal"
+  },
+  "copyRedirect": {
+    "message": "Redirect URI to add in the Spotify Developer Dashboard"
+  },
+  "err_llmNotConfigured": {
+    "message": "The language model is not set up (missing: {missing})."
+  },
+  "hint_llmNotConfigured": {
+    "message": "Choose a provider and a model in the settings. By default the extension uses a local Ollama (qwen3:14b)."
+  },
+  "err_llmNoPermission": {
+    "message": "The extension may not connect to {host} yet."
+  },
+  "hint_llmNoPermission": {
+    "message": "Chrome asks for each address separately. Click “Grant access” and accept Chrome's prompt."
+  },
+  "err_llmUnreachable": {
+    "message": "Cannot reach the model server ({host})."
+  },
+  "hint_llmUnreachable": {
+    "message": "Check that the server is running and that the address in the settings is right."
+  },
+  "hint_llmUnreachable_ollama": {
+    "message": "Start Ollama (the app, or “ollama serve” in a terminal). The default address is http://localhost:11434."
+  },
+  "hint_llmUnreachable_openai": {
+    "message": "Start the server (e.g. in LM Studio: Developer → Start Server) and check the address, including the /v1 suffix."
+  },
+  "hint_llmUnreachable_anthropic": {
+    "message": "Check your internet connection."
+  },
+  "err_ollamaOrigin": {
+    "message": "Ollama rejects requests from this extension (HTTP 403)."
+  },
+  "hint_ollamaOrigin": {
+    "message": "Ollama accepts requests only from allowed origins. Add the extension's origin to the OLLAMA_ORIGINS variable and restart Ollama. If the variable already has a value, append the origin after a comma."
+  },
+  "err_llmModelMissing": {
+    "message": "The model {model} is not available on the server."
+  },
+  "hint_llmModelMissing": {
+    "message": "Check the model name in the settings (case and version matter)."
+  },
+  "hint_llmModelMissing_ollama": {
+    "message": "Download the model with the command below (a few GB, once) or enter a model you already have in the settings."
+  },
+  "err_llmModelUnknown": {
+    "message": "The server does not list its models, so {model} cannot be checked in advance."
+  },
+  "hint_llmModelUnknown": {
+    "message": "This may be fine: a wrong name will only show up as an error at the first search."
+  },
+  "err_llmAuth": {
+    "message": "The model server rejected the API key (HTTP {status})."
+  },
+  "hint_llmAuth": {
+    "message": "Enter a valid API key in the settings."
+  },
+  "hint_llmAuth_anthropic": {
+    "message": "Enter a key from platform.claude.com/settings/keys (it starts with sk-ant-). The account needs credits."
+  },
+  "err_llmBadResponse": {
+    "message": "The model returned an answer in the wrong format."
+  },
+  "hint_llmBadResponse": {
+    "message": "Try again. If it keeps happening, choose a larger model: small models often break the JSON format."
+  },
+  "err_llmRefusal": {
+    "message": "The model declined to process this text."
+  },
+  "hint_llmRefusal": {
+    "message": "Try with a selected part of the article or with another model."
+  },
+  "err_llmTruncated": {
+    "message": "The model's answer was cut off."
+  },
+  "hint_llmTruncated": {
+    "message": "The text is too long for this model. Select part of the article and use “selection only”."
+  },
+  "err_llmHttp": {
+    "message": "The model server returned an error (HTTP {status})."
+  },
+  "hint_llmHttp": {
+    "message": "See the details below. Try again in a moment."
+  },
+  "err_spotifyNoClientId": {
+    "message": "The Spotify app Client ID is missing."
+  },
+  "hint_spotifyNoClientId": {
+    "message": "Create your own app in the Spotify Developer Dashboard, add the Redirect URI below to it and paste its Client ID in the settings."
+  },
+  "err_spotifyNotLoggedIn": {
+    "message": "Not signed in to Spotify."
+  },
+  "hint_spotifyNotLoggedIn": {
+    "message": "Sign in so the extension can search for albums and create playlists on your account."
+  },
+  "err_spotifyForbidden": {
+    "message": "Spotify refused access (HTTP 403)."
+  },
+  "hint_spotifyForbidden": {
+    "message": "In Development Mode the app works only for accounts added under Dashboard → User Management, and its owner needs Spotify Premium."
+  },
+  "err_spotifyRedirect": {
+    "message": "Spotify does not know this extension's Redirect URI."
+  },
+  "hint_spotifyRedirect": {
+    "message": "In the Spotify Developer Dashboard → your app → Edit settings → Redirect URIs, add exactly this address (with the trailing slash) and save."
+  },
+  "err_spotifyAuthFailed": {
+    "message": "Signing in to Spotify failed."
+  },
+  "hint_spotifyAuthFailed": {
+    "message": "Check the Client ID and the Redirect URI in the Spotify Developer Dashboard, then try again."
+  },
+  "err_spotifyAuthCancelled": {
+    "message": "The Spotify sign-in window was closed."
+  },
+  "hint_spotifyAuthCancelled": {
+    "message": "If Spotify showed “INVALID_CLIENT: Invalid redirect URI”, add this Redirect URI in the Dashboard. For “Invalid client”, check the Client ID."
+  },
+  "err_spotifyRateLimited": {
+    "message": "Spotify is rate-limiting requests for now."
+  },
+  "hint_spotifyRateLimited": {
+    "message": "Wait about {seconds} s and try again."
+  },
+  "err_spotifyHttp": {
+    "message": "Spotify error (HTTP {status})."
+  },
+  "hint_spotifyHttp": {
+    "message": "Try again in a moment. Status 0 means no internet connection."
+  },
+  "err_pageRestricted": {
+    "message": "Chrome does not let extensions read this page."
+  },
+  "hint_pageRestricted": {
+    "message": "This applies to Chrome pages (chrome://), the Chrome Web Store and other extensions. Copy the text and paste it instead."
+  },
+  "err_pageNoAccess": {
+    "message": "The extension has no access to this tab right now."
+  },
+  "hint_pageNoAccess": {
+    "message": "For your privacy the extension can read a tab only after you click. Click the extension's icon in the toolbar (or right-click the page → “Make a playlist…”), then “Read this page”."
+  },
+  "err_pageFileAccess": {
+    "message": "The extension has no access to local files."
+  },
+  "hint_pageFileAccess": {
+    "message": "Turn on “Allow access to file URLs” in chrome://extensions → the extension's Details, or paste the text instead."
+  },
+  "err_pageEmpty": {
+    "message": "No text was found on this page."
+  },
+  "hint_pageEmpty": {
+    "message": "Wait until the page has loaded and try again. For PDFs and app-like pages, paste the text instead."
+  },
+  "err_aborted": {
+    "message": "Cancelled."
+  },
+  "hint_aborted": {
+    "message": "You can start again at any time."
+  },
+  "err_unknown": {
+    "message": "Something unexpected went wrong."
+  },
+  "hint_unknown": {
+    "message": "Try again. If it keeps happening, look at the technical details."
+  },
+  "sourceTitle": {
+    "message": "Article"
+  },
+  "privacyNote": {
+    "message": "The extension never reads pages on its own. The active tab is read only after you click below, and its text is not stored anywhere."
+  },
+  "readPage": {
+    "message": "Read this page"
+  },
+  "readAgain": {
+    "message": "Read again"
+  },
+  "pasteText": {
+    "message": "Paste text"
+  },
+  "pasteTitle": {
+    "message": "Paste the article text"
+  },
+  "pasteTitleLabel": {
+    "message": "Title (playlist name)"
+  },
+  "pasteTextLabel": {
+    "message": "Text"
+  },
+  "pasteUse": {
+    "message": "Use this text"
+  },
+  "chars": {
+    "message": "{n} characters"
+  },
+  "embeds": {
+    "message": "embedded Spotify albums: {n}"
+  },
+  "source_jsonld": {
+    "message": "text from the article's metadata"
+  },
+  "source_readability": {
+    "message": "main content of the page"
+  },
+  "source_body": {
+    "message": "all text on the page"
+  },
+  "source_manual": {
+    "message": "pasted text"
+  },
+  "shortTextWarning": {
+    "message": "The text is short. It may be just a teaser behind a paywall: sign in to the site, reload the page and read it again."
+  },
+  "useWholePage": {
+    "message": "whole article"
+  },
+  "useSelection": {
+    "message": "selection only ({n} characters)"
+  },
+  "previewText": {
+    "message": "Preview of the text sent to the model"
+  },
+  "rememberSite": {
+    "message": "Let me read {host} without clicking the icon"
+  },
+  "rememberSiteHint": {
+    "message": "The page will still be read only when you ask. You can revoke this in the settings."
+  },
+  "extractTitle": {
+    "message": "Finding albums"
+  },
+  "sendLocal": {
+    "message": "The text goes to the local model {model} ({host}) and stays on this computer."
+  },
+  "sendRemote": {
+    "message": "The text will be sent to the external server {host} (model {model})."
+  },
+  "consentSend": {
+    "message": "I agree to send the article text to {host}"
+  },
+  "consentRemember": {
+    "message": "Don't ask again for this server"
+  },
+  "configureModelFirst": {
+    "message": "Set up the model first (see “Readiness” above)."
+  },
+  "searchAlbums": {
+    "message": "Find albums"
+  },
+  "searchAgain": {
+    "message": "Search again"
+  },
+  "progressReading": {
+    "message": "Reading the page…"
+  },
+  "progressExtracting": {
+    "message": "{model} is looking for albums in the text… (part {i}/{n})"
+  },
+  "extractingHint": {
+    "message": "A local model may need a minute or two. Keep this panel open."
+  },
+  "progressMatching": {
+    "message": "Searching Spotify ({i}/{n}): {album}"
+  },
+  "progressTracks": {
+    "message": "Fetching track lists ({i}/{n})…"
+  },
+  "progressCreating": {
+    "message": "Creating the playlist…"
+  },
+  "noAlbums": {
+    "message": "The model found no albums in this text."
+  },
+  "foundAlbums": {
+    "message": "Albums in the text: {n}"
+  },
+  "spotifyNeededToMatch": {
+    "message": "To match the albums on Spotify and create a playlist, finish setting up Spotify (see “Readiness” above)."
+  },
+  "matchOnSpotify": {
+    "message": "Match on Spotify"
+  },
+  "confidence_high": {
+    "message": "certain"
+  },
+  "confidence_medium": {
+    "message": "likely"
+  },
+  "confidence_low": {
+    "message": "uncertain"
+  },
+  "matchesTitle": {
+    "message": "Found on Spotify: {n} of {total}"
+  },
+  "selectAll": {
+    "message": "select all"
+  },
+  "selectNone": {
+    "message": "select none"
+  },
+  "tracks": {
+    "message": "{n} tracks"
+  },
+  "notFound": {
+    "message": "not found on Spotify"
+  },
+  "note_embedded": {
+    "message": "embedded in the article"
+  },
+  "note_quoteMissing": {
+    "message": "quote not found in the text"
+  },
+  "note_lowConfidence": {
+    "message": "uncertain"
+  },
+  "scoreHint": {
+    "message": "Match score (0–100+): above 85 the album counts as found"
+  },
+  "playlistName": {
+    "message": "Playlist name"
+  },
+  "publicPlaylist": {
+    "message": "Public playlist"
+  },
+  "createPlaylist": {
+    "message": "Create playlist ({n} albums, about {tracks} tracks)"
+  },
+  "defaultPlaylistName": {
+    "message": "Albums from the article"
+  },
+  "playlistDescription": {
+    "message": "Albums mentioned in the article"
+  },
+  "playlistDescriptionUrl": {
+    "message": "Albums mentioned in the article: {url}"
+  },
+  "doneTitle": {
+    "message": "Done!"
+  },
+  "doneBody": {
+    "message": "Playlist “{name}”: {albums} albums, {tracks} tracks."
+  },
+  "openInSpotify": {
+    "message": "Open in Spotify"
+  },
+  "startOver": {
+    "message": "Another article"
+  },
+  "publicIgnored": {
+    "message": "Spotify ignored the “private” setting (a known issue with their API). If you want, hide the playlist in the app: ⋯ → Make private."
+  },
+  "optionsTitle": {
+    "message": "spoti-pl settings"
+  },
+  "modelSection": {
+    "message": "Language model"
+  },
+  "modelSectionHint": {
+    "message": "The model reads the article and lists the albums it mentions. It can run locally (Ollama, LM Studio) or in the cloud."
+  },
+  "provider": {
+    "message": "Provider"
+  },
+  "provider_ollama": {
+    "message": "Ollama"
+  },
+  "provider_openai": {
+    "message": "OpenAI-compatible"
+  },
+  "provider_anthropic": {
+    "message": "Anthropic (Claude)"
+  },
+  "providerHint_ollama": {
+    "message": "A local model on your computer. The text never leaves it. Needs OLLAMA_ORIGINS to be set (see the guide)."
+  },
+  "providerHint_openai": {
+    "message": "Any server with a /v1/chat/completions API: LM Studio, llama.cpp, vLLM, OpenRouter, OpenAI. The address usually ends with /v1."
+  },
+  "providerHint_anthropic": {
+    "message": "Claude through the Anthropic API with your own API key. The article text is sent to Anthropic, and usage is billed."
+  },
+  "baseUrl": {
+    "message": "Server address"
+  },
+  "model": {
+    "message": "Model"
+  },
+  "modelPlaceholder": {
+    "message": "e.g. qwen3-14b"
+  },
+  "apiKey": {
+    "message": "API key"
+  },
+  "apiKeyStorage": {
+    "message": "The key is stored only in this browser (chrome.storage.local, unencrypted) and sent only to the server address above."
+  },
+  "thinkMode": {
+    "message": "“Thinking” mode (qwen3): slower, sometimes more accurate"
+  },
+  "remoteModelWarning": {
+    "message": "This is an external server: the extension will ask before sending any article to {host}."
+  },
+  "testConnection": {
+    "message": "Test connection"
+  },
+  "testing": {
+    "message": "Testing…"
+  },
+  "testOk": {
+    "message": "Connection works, the model {model} is available."
+  },
+  "testOkUnknownModel": {
+    "message": "Connection works. The server does not list its models, so the model name cannot be checked."
+  },
+  "testModelMissing": {
+    "message": "Connection works, but the server has no model {model} ({n} models available; see the suggestions in the “Model” field)."
+  },
+  "spotifySection": {
+    "message": "Spotify"
+  },
+  "spotifySectionHint": {
+    "message": "The extension uses your own app in the Spotify Developer Dashboard. Only its Client ID is needed (no Client Secret)."
+  },
+  "redirectUri": {
+    "message": "Redirect URI"
+  },
+  "clientId": {
+    "message": "Client ID"
+  },
+  "market": {
+    "message": "Market (country)"
+  },
+  "spotifyLoggedIn": {
+    "message": "Signed in to Spotify"
+  },
+  "spotifyLoggedOut": {
+    "message": "Not signed in"
+  },
+  "logout": {
+    "message": "Sign out"
+  },
+  "privacySection": {
+    "message": "Privacy and permissions"
+  },
+  "privacySummary": {
+    "message": "The extension reads a page only when you click “Read this page” (or its context-menu item). The article text goes only to the model you chose and is not stored; Spotify receives only artist and album names."
+  },
+  "siteAccessTitle": {
+    "message": "Addresses the extension can access"
+  },
+  "siteAccessNone": {
+    "message": "None: only Spotify and the tab where you click the extension."
+  },
+  "trustedHostsTitle": {
+    "message": "External model servers that don't ask for consent"
+  },
+  "trustedHostsNone": {
+    "message": "None: the extension always asks before sending text out."
+  },
+  "aboutTitle": {
+    "message": "About"
+  },
+  "extensionId": {
+    "message": "Extension ID"
+  },
+  "extensionOrigin": {
+    "message": "Origin"
+  },
+  "version": {
+    "message": "Version"
+  }
+}

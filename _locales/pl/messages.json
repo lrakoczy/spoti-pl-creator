@@ -1,0 +1,634 @@
+{
+  "appName": {
+    "message": "spoti-pl: playlista z artykułu",
+    "description": "Extension name shown in Chrome"
+  },
+  "appDescription": {
+    "message": "Znajduje albumy wspomniane w artykule i tworzy z nich playlistę w Spotify. Czyta stronę tylko na Twoje polecenie."
+  },
+  "actionTitle": {
+    "message": "Playlista z artykułu"
+  },
+  "menuReadPage": {
+    "message": "Utwórz playlistę z albumów na tej stronie",
+    "description": "Context-menu item; clicking it reads the page"
+  },
+  "help": {
+    "message": "Pomoc"
+  },
+  "settings": {
+    "message": "Ustawienia"
+  },
+  "setupGuide": {
+    "message": "Instrukcja konfiguracji"
+  },
+  "loading": {
+    "message": "Wczytywanie…"
+  },
+  "cancel": {
+    "message": "Anuluj"
+  },
+  "clear": {
+    "message": "Wyczyść"
+  },
+  "edit": {
+    "message": "Edytuj"
+  },
+  "save": {
+    "message": "Zapisz"
+  },
+  "saved": {
+    "message": "Zapisano"
+  },
+  "show": {
+    "message": "Pokaż"
+  },
+  "hide": {
+    "message": "Ukryj"
+  },
+  "optional": {
+    "message": "opcjonalnie"
+  },
+  "copy": {
+    "message": "Kopiuj"
+  },
+  "copied": {
+    "message": "Skopiowano"
+  },
+  "revoke": {
+    "message": "Odbierz"
+  },
+  "technicalDetails": {
+    "message": "Szczegóły techniczne"
+  },
+  "secondsShort": {
+    "message": "{n} s"
+  },
+  "minutesShort": {
+    "message": "{m}:{s} min"
+  },
+  "untitled": {
+    "message": "(bez tytułu)"
+  },
+  "status_ok": {
+    "message": "w porządku"
+  },
+  "status_warn": {
+    "message": "uwaga"
+  },
+  "status_error": {
+    "message": "wymaga uwagi"
+  },
+  "status_skipped": {
+    "message": "pominięte"
+  },
+  "status_checking": {
+    "message": "sprawdzanie"
+  },
+  "readinessTitle": {
+    "message": "Gotowość"
+  },
+  "readinessProblems": {
+    "message": "Do skonfigurowania: {n}"
+  },
+  "readyAll": {
+    "message": "Wszystko gotowe · model {model} · Spotify połączone"
+  },
+  "showDetails": {
+    "message": "Szczegóły"
+  },
+  "checking": {
+    "message": "Sprawdzam…"
+  },
+  "recheck": {
+    "message": "Sprawdź ponownie"
+  },
+  "check_llmConfig": {
+    "message": "Model językowy: ustawienia"
+  },
+  "check_llmPermission": {
+    "message": "Model językowy: dostęp do adresu"
+  },
+  "check_llmServer": {
+    "message": "Model językowy: serwer odpowiada"
+  },
+  "check_llmModel": {
+    "message": "Model językowy: model jest dostępny"
+  },
+  "check_spotifyClientId": {
+    "message": "Spotify: Client ID aplikacji"
+  },
+  "check_spotifyLogin": {
+    "message": "Spotify: zalogowano"
+  },
+  "missing_url": {
+    "message": "adres serwera"
+  },
+  "missing_model": {
+    "message": "nazwa modelu"
+  },
+  "missing_key": {
+    "message": "klucz API"
+  },
+  "actionGrant": {
+    "message": "Nadaj dostęp"
+  },
+  "actionSpotifyLogin": {
+    "message": "Zaloguj do Spotify"
+  },
+  "actionPaste": {
+    "message": "Wklej tekst ręcznie"
+  },
+  "actionOpenSettings": {
+    "message": "Otwórz ustawienia"
+  },
+  "actionRetry": {
+    "message": "Spróbuj ponownie"
+  },
+  "actionHowToFix": {
+    "message": "Jak to naprawić?"
+  },
+  "copyMacApp": {
+    "message": "macOS, aplikacja Ollama: wykonaj w Terminalu, potem zamknij i uruchom Ollamę ponownie"
+  },
+  "copyTerminal": {
+    "message": "Albo uruchom serwer ręcznie (wcześniej zamknij aplikację Ollama)"
+  },
+  "copyCommand": {
+    "message": "Polecenie do wykonania w terminalu"
+  },
+  "copyRedirect": {
+    "message": "Redirect URI do wpisania w Spotify Developer Dashboard"
+  },
+  "err_llmNotConfigured": {
+    "message": "Model językowy nie jest skonfigurowany (brakuje: {missing})."
+  },
+  "hint_llmNotConfigured": {
+    "message": "Wybierz dostawcę i model w ustawieniach. Domyślnie wtyczka korzysta z lokalnej Ollamy (qwen3:14b)."
+  },
+  "err_llmNoPermission": {
+    "message": "Wtyczka nie ma pozwolenia na łączenie się z {host}."
+  },
+  "hint_llmNoPermission": {
+    "message": "Chrome pyta o zgodę na każdy adres osobno. Kliknij „Nadaj dostęp” i zaakceptuj okno Chrome."
+  },
+  "err_llmUnreachable": {
+    "message": "Brak połączenia z serwerem modelu ({host})."
+  },
+  "hint_llmUnreachable": {
+    "message": "Sprawdź, czy serwer działa i czy adres w ustawieniach jest poprawny."
+  },
+  "hint_llmUnreachable_ollama": {
+    "message": "Uruchom Ollamę (aplikację albo „ollama serve” w terminalu). Domyślny adres to http://localhost:11434."
+  },
+  "hint_llmUnreachable_openai": {
+    "message": "Uruchom serwer (np. w LM Studio: Developer → Start Server) i sprawdź adres, łącznie z końcówką /v1."
+  },
+  "hint_llmUnreachable_anthropic": {
+    "message": "Sprawdź połączenie z internetem."
+  },
+  "err_ollamaOrigin": {
+    "message": "Ollama odrzuca zapytania z tej wtyczki (HTTP 403)."
+  },
+  "hint_ollamaOrigin": {
+    "message": "Ollama przyjmuje tylko zapytania z dozwolonych adresów. Dodaj adres wtyczki do zmiennej OLLAMA_ORIGINS i uruchom Ollamę ponownie. Jeśli ta zmienna ma już jakąś wartość, dopisz adres po przecinku."
+  },
+  "err_llmModelMissing": {
+    "message": "Model {model} nie jest dostępny na serwerze."
+  },
+  "hint_llmModelMissing": {
+    "message": "Sprawdź nazwę modelu w ustawieniach (wielkość liter i wersja mają znaczenie)."
+  },
+  "hint_llmModelMissing_ollama": {
+    "message": "Pobierz model poleceniem poniżej (kilka GB, jednorazowo) albo wpisz w ustawieniach model, który już masz."
+  },
+  "err_llmModelUnknown": {
+    "message": "Serwer nie podaje listy modeli, więc nie da się sprawdzić, czy {model} istnieje."
+  },
+  "hint_llmModelUnknown": {
+    "message": "To nie musi być problem: błąd pojawi się dopiero przy pierwszym wyszukiwaniu, jeśli nazwa jest zła."
+  },
+  "err_llmAuth": {
+    "message": "Serwer modelu odrzucił klucz API (HTTP {status})."
+  },
+  "hint_llmAuth": {
+    "message": "Wpisz poprawny klucz API w ustawieniach."
+  },
+  "hint_llmAuth_anthropic": {
+    "message": "Wpisz klucz z platform.claude.com/settings/keys (zaczyna się od sk-ant-). Na koncie muszą być środki."
+  },
+  "err_llmBadResponse": {
+    "message": "Model zwrócił odpowiedź w złym formacie."
+  },
+  "hint_llmBadResponse": {
+    "message": "Spróbuj ponownie. Jeśli to się powtarza, wybierz większy model: małe modele często nie trzymają się formatu JSON."
+  },
+  "err_llmRefusal": {
+    "message": "Model odmówił przetworzenia tego tekstu."
+  },
+  "hint_llmRefusal": {
+    "message": "Spróbuj z zaznaczonym fragmentem artykułu albo z innym modelem."
+  },
+  "err_llmTruncated": {
+    "message": "Odpowiedź modelu została ucięta."
+  },
+  "hint_llmTruncated": {
+    "message": "Tekst jest za długi dla tego modelu. Zaznacz fragment artykułu i użyj opcji „tylko zaznaczenie”."
+  },
+  "err_llmHttp": {
+    "message": "Serwer modelu zwrócił błąd (HTTP {status})."
+  },
+  "hint_llmHttp": {
+    "message": "Szczegóły poniżej. Spróbuj ponownie za chwilę."
+  },
+  "err_spotifyNoClientId": {
+    "message": "Brak Client ID aplikacji Spotify."
+  },
+  "hint_spotifyNoClientId": {
+    "message": "Utwórz własną aplikację w Spotify Developer Dashboard, dodaj w niej Redirect URI podany poniżej i wklej jej Client ID w ustawieniach."
+  },
+  "err_spotifyNotLoggedIn": {
+    "message": "Nie zalogowano do Spotify."
+  },
+  "hint_spotifyNotLoggedIn": {
+    "message": "Zaloguj się, żeby wtyczka mogła szukać albumów i tworzyć playlisty na Twoim koncie."
+  },
+  "err_spotifyForbidden": {
+    "message": "Spotify odmówił dostępu (HTTP 403)."
+  },
+  "hint_spotifyForbidden": {
+    "message": "W trybie Development aplikacja działa tylko dla kont dodanych w Dashboard → User Management, a jej właściciel musi mieć Spotify Premium."
+  },
+  "err_spotifyRedirect": {
+    "message": "Spotify nie zna adresu powrotu (Redirect URI) tej wtyczki."
+  },
+  "hint_spotifyRedirect": {
+    "message": "W Spotify Developer Dashboard → aplikacja → Edit settings → Redirect URIs dodaj dokładnie ten adres (z ukośnikiem na końcu) i zapisz."
+  },
+  "err_spotifyAuthFailed": {
+    "message": "Logowanie do Spotify nie powiodło się."
+  },
+  "hint_spotifyAuthFailed": {
+    "message": "Sprawdź Client ID i Redirect URI w Spotify Developer Dashboard, potem spróbuj ponownie."
+  },
+  "err_spotifyAuthCancelled": {
+    "message": "Okno logowania Spotify zostało zamknięte."
+  },
+  "hint_spotifyAuthCancelled": {
+    "message": "Jeśli Spotify pokazało błąd „INVALID_CLIENT: Invalid redirect URI”, dodaj w Dashboard ten Redirect URI. Przy „Invalid client” sprawdź Client ID."
+  },
+  "err_spotifyRateLimited": {
+    "message": "Spotify chwilowo ogranicza liczbę zapytań."
+  },
+  "hint_spotifyRateLimited": {
+    "message": "Odczekaj około {seconds} s i spróbuj ponownie."
+  },
+  "err_spotifyHttp": {
+    "message": "Błąd Spotify (HTTP {status})."
+  },
+  "hint_spotifyHttp": {
+    "message": "Spróbuj ponownie za chwilę. Status 0 oznacza brak połączenia z internetem."
+  },
+  "err_pageRestricted": {
+    "message": "Chrome nie pozwala wtyczkom czytać tej strony."
+  },
+  "hint_pageRestricted": {
+    "message": "Dotyczy stron Chrome (chrome://), Chrome Web Store i innych wtyczek. Skopiuj tekst i wklej go ręcznie."
+  },
+  "err_pageNoAccess": {
+    "message": "Wtyczka nie ma teraz dostępu do tej karty."
+  },
+  "hint_pageNoAccess": {
+    "message": "Ze względu na prywatność wtyczka może czytać kartę dopiero po Twoim kliknięciu. Kliknij ikonę wtyczki na pasku (albo prawy przycisk na stronie → „Utwórz playlistę…”), a potem „Przeczytaj tę stronę”."
+  },
+  "err_pageFileAccess": {
+    "message": "Wtyczka nie ma dostępu do plików lokalnych."
+  },
+  "hint_pageFileAccess": {
+    "message": "Włącz „Zezwalaj na dostęp do adresów URL plików” w chrome://extensions → Szczegóły wtyczki albo wklej tekst ręcznie."
+  },
+  "err_pageEmpty": {
+    "message": "Na tej stronie nie znaleziono tekstu."
+  },
+  "hint_pageEmpty": {
+    "message": "Poczekaj, aż strona się wczyta, i spróbuj ponownie. Przy PDF-ach i stronach-aplikacjach wklej tekst ręcznie."
+  },
+  "err_aborted": {
+    "message": "Przerwano."
+  },
+  "hint_aborted": {
+    "message": "Możesz zacząć od nowa w dowolnej chwili."
+  },
+  "err_unknown": {
+    "message": "Wystąpił nieoczekiwany błąd."
+  },
+  "hint_unknown": {
+    "message": "Spróbuj ponownie. Jeśli to się powtarza, sprawdź szczegóły techniczne."
+  },
+  "sourceTitle": {
+    "message": "Artykuł"
+  },
+  "privacyNote": {
+    "message": "Wtyczka nie czyta stron sama z siebie. Treść aktywnej karty zostanie odczytana dopiero po kliknięciu poniżej i nie jest nigdzie zapisywana."
+  },
+  "readPage": {
+    "message": "Przeczytaj tę stronę"
+  },
+  "readAgain": {
+    "message": "Przeczytaj ponownie"
+  },
+  "pasteText": {
+    "message": "Wklej tekst"
+  },
+  "pasteTitle": {
+    "message": "Wklej tekst artykułu"
+  },
+  "pasteTitleLabel": {
+    "message": "Tytuł (nazwa playlisty)"
+  },
+  "pasteTextLabel": {
+    "message": "Tekst"
+  },
+  "pasteUse": {
+    "message": "Użyj tego tekstu"
+  },
+  "chars": {
+    "message": "{n} znaków"
+  },
+  "embeds": {
+    "message": "osadzone albumy Spotify: {n}"
+  },
+  "source_jsonld": {
+    "message": "treść z metadanych artykułu"
+  },
+  "source_readability": {
+    "message": "treść główna strony"
+  },
+  "source_body": {
+    "message": "cały tekst strony"
+  },
+  "source_manual": {
+    "message": "tekst wklejony"
+  },
+  "shortTextWarning": {
+    "message": "Tekst jest krótki. To może być tylko zajawka za paywallem: zaloguj się w serwisie, odśwież stronę i przeczytaj ją ponownie."
+  },
+  "useWholePage": {
+    "message": "cały artykuł"
+  },
+  "useSelection": {
+    "message": "tylko zaznaczenie ({n} znaków)"
+  },
+  "previewText": {
+    "message": "Podgląd tekstu, który trafi do modelu"
+  },
+  "rememberSite": {
+    "message": "Pozwól czytać {host} bez klikania ikony"
+  },
+  "rememberSiteHint": {
+    "message": "Strona nadal będzie czytana tylko na Twoje polecenie. Zgodę możesz odebrać w ustawieniach."
+  },
+  "extractTitle": {
+    "message": "Szukanie albumów"
+  },
+  "sendLocal": {
+    "message": "Tekst trafi do lokalnego modelu {model} ({host}) i nie opuści komputera."
+  },
+  "sendRemote": {
+    "message": "Tekst trafi do zewnętrznego serwera {host} (model {model})."
+  },
+  "consentSend": {
+    "message": "Zgadzam się na wysłanie tekstu artykułu do {host}"
+  },
+  "consentRemember": {
+    "message": "Nie pytaj ponownie o ten serwer"
+  },
+  "configureModelFirst": {
+    "message": "Najpierw skonfiguruj model (zobacz „Gotowość” powyżej)."
+  },
+  "searchAlbums": {
+    "message": "Szukaj albumów"
+  },
+  "searchAgain": {
+    "message": "Szukaj ponownie"
+  },
+  "progressReading": {
+    "message": "Czytam stronę…"
+  },
+  "progressExtracting": {
+    "message": "Model {model} szuka albumów w tekście… (fragment {i}/{n})"
+  },
+  "extractingHint": {
+    "message": "Lokalny model może potrzebować minuty lub dwóch. Nie zamykaj panelu."
+  },
+  "progressMatching": {
+    "message": "Szukam w Spotify ({i}/{n}): {album}"
+  },
+  "progressTracks": {
+    "message": "Pobieram listy utworów ({i}/{n})…"
+  },
+  "progressCreating": {
+    "message": "Tworzę playlistę…"
+  },
+  "noAlbums": {
+    "message": "Model nie znalazł w tym tekście żadnych albumów."
+  },
+  "foundAlbums": {
+    "message": "Albumy w tekście: {n}"
+  },
+  "spotifyNeededToMatch": {
+    "message": "Żeby dopasować albumy w Spotify i utworzyć playlistę, dokończ konfigurację Spotify (zobacz „Gotowość” powyżej)."
+  },
+  "matchOnSpotify": {
+    "message": "Dopasuj w Spotify"
+  },
+  "confidence_high": {
+    "message": "pewne"
+  },
+  "confidence_medium": {
+    "message": "prawdopodobne"
+  },
+  "confidence_low": {
+    "message": "niepewne"
+  },
+  "matchesTitle": {
+    "message": "Znalezione w Spotify: {n} z {total}"
+  },
+  "selectAll": {
+    "message": "zaznacz wszystkie"
+  },
+  "selectNone": {
+    "message": "odznacz"
+  },
+  "tracks": {
+    "message": "utwory: {n}"
+  },
+  "notFound": {
+    "message": "nie znaleziono w Spotify"
+  },
+  "note_embedded": {
+    "message": "osadzony w artykule"
+  },
+  "note_quoteMissing": {
+    "message": "cytatu nie ma w tekście"
+  },
+  "note_lowConfidence": {
+    "message": "niepewne"
+  },
+  "scoreHint": {
+    "message": "Dopasowanie (0–100+): powyżej 85 album uznaje się za znaleziony"
+  },
+  "playlistName": {
+    "message": "Nazwa playlisty"
+  },
+  "publicPlaylist": {
+    "message": "Playlista publiczna"
+  },
+  "createPlaylist": {
+    "message": "Utwórz playlistę ({n} albumów, ok. {tracks} utworów)"
+  },
+  "defaultPlaylistName": {
+    "message": "Albumy z artykułu"
+  },
+  "playlistDescription": {
+    "message": "Albumy wspomniane w artykule"
+  },
+  "playlistDescriptionUrl": {
+    "message": "Albumy wspomniane w artykule: {url}"
+  },
+  "doneTitle": {
+    "message": "Gotowe!"
+  },
+  "doneBody": {
+    "message": "Playlista „{name}”: {albums} albumów, {tracks} utworów."
+  },
+  "openInSpotify": {
+    "message": "Otwórz w Spotify"
+  },
+  "startOver": {
+    "message": "Nowy artykuł"
+  },
+  "publicIgnored": {
+    "message": "Spotify zignorował ustawienie „prywatna” (znany problem ich API). Jeśli chcesz, ukryj playlistę w aplikacji: ⋯ → Ustaw jako prywatną."
+  },
+  "optionsTitle": {
+    "message": "Ustawienia spoti-pl"
+  },
+  "modelSection": {
+    "message": "Model językowy"
+  },
+  "modelSectionHint": {
+    "message": "Model czyta artykuł i wypisuje wspomniane w nim albumy. Może działać lokalnie (Ollama, LM Studio) albo w chmurze."
+  },
+  "provider": {
+    "message": "Dostawca"
+  },
+  "provider_ollama": {
+    "message": "Ollama"
+  },
+  "provider_openai": {
+    "message": "Zgodny z OpenAI"
+  },
+  "provider_anthropic": {
+    "message": "Anthropic (Claude)"
+  },
+  "providerHint_ollama": {
+    "message": "Lokalny model na Twoim komputerze. Tekst nie opuszcza komputera. Wymaga ustawienia OLLAMA_ORIGINS (zobacz instrukcję)."
+  },
+  "providerHint_openai": {
+    "message": "Dowolny serwer z API /v1/chat/completions: LM Studio, llama.cpp, vLLM, OpenRouter, OpenAI. Adres kończy się zwykle na /v1."
+  },
+  "providerHint_anthropic": {
+    "message": "Claude przez API Anthropic, z Twoim kluczem API. Tekst artykułu trafia do Anthropic, a użycie jest płatne."
+  },
+  "baseUrl": {
+    "message": "Adres serwera"
+  },
+  "model": {
+    "message": "Model"
+  },
+  "modelPlaceholder": {
+    "message": "np. qwen3-14b"
+  },
+  "apiKey": {
+    "message": "Klucz API"
+  },
+  "apiKeyStorage": {
+    "message": "Klucz jest zapisany tylko w tej przeglądarce (chrome.storage.local, bez szyfrowania) i wysyłany wyłącznie pod adres serwera powyżej."
+  },
+  "thinkMode": {
+    "message": "Tryb „myślenia” (qwen3): wolniej, czasem dokładniej"
+  },
+  "remoteModelWarning": {
+    "message": "To zewnętrzny serwer: przed każdym wysłaniem artykułu do {host} wtyczka zapyta o zgodę."
+  },
+  "testConnection": {
+    "message": "Testuj połączenie"
+  },
+  "testing": {
+    "message": "Testuję…"
+  },
+  "testOk": {
+    "message": "Połączenie działa, model {model} jest dostępny."
+  },
+  "testOkUnknownModel": {
+    "message": "Połączenie działa. Serwer nie podaje listy modeli, więc nazwy modelu nie da się sprawdzić."
+  },
+  "testModelMissing": {
+    "message": "Połączenie działa, ale modelu {model} nie ma na serwerze (dostępnych modeli: {n}; podpowiedzi w polu „Model”)."
+  },
+  "spotifySection": {
+    "message": "Spotify"
+  },
+  "spotifySectionHint": {
+    "message": "Wtyczka używa Twojej własnej aplikacji w Spotify Developer Dashboard. Potrzebny jest tylko Client ID (bez Client Secret)."
+  },
+  "redirectUri": {
+    "message": "Redirect URI"
+  },
+  "clientId": {
+    "message": "Client ID"
+  },
+  "market": {
+    "message": "Rynek (kraj)"
+  },
+  "spotifyLoggedIn": {
+    "message": "Zalogowano do Spotify"
+  },
+  "spotifyLoggedOut": {
+    "message": "Nie zalogowano"
+  },
+  "logout": {
+    "message": "Wyloguj"
+  },
+  "privacySection": {
+    "message": "Prywatność i uprawnienia"
+  },
+  "privacySummary": {
+    "message": "Wtyczka czyta stronę tylko wtedy, gdy klikniesz „Przeczytaj tę stronę” (albo pozycję w menu kontekstowym). Tekst artykułu trafia wyłącznie do wybranego modelu, nie jest zapisywany, a do Spotify idą tylko nazwy artystów i albumów."
+  },
+  "siteAccessTitle": {
+    "message": "Adresy, do których wtyczka ma dostęp"
+  },
+  "siteAccessNone": {
+    "message": "Brak: wtyczka ma dostęp tylko do Spotify i do karty, w której ją klikniesz."
+  },
+  "trustedHostsTitle": {
+    "message": "Zewnętrzne serwery modeli bez pytania o zgodę"
+  },
+  "trustedHostsNone": {
+    "message": "Brak: przed wysłaniem tekstu na zewnątrz wtyczka zawsze pyta."
+  },
+  "aboutTitle": {
+    "message": "O wtyczce"
+  },
+  "extensionId": {
+    "message": "ID wtyczki"
+  },
+  "extensionOrigin": {
+    "message": "Adres (origin)"
+  },
+  "version": {
+    "message": "Wersja"
+  }
+}

@@ -1,0 +1,879 @@
+{
+ "fuzz": [
+  {
+   "a": "this is a test",
+   "b": "this is a test!",
+   "ratio": 96.55172413793103,
+   "partial_ratio": 100.0,
+   "token_sort_ratio": 96.55172413793103,
+   "token_set_ratio": 96.55172413793103
+  },
+  {
+   "a": "fuzzy was a bear",
+   "b": "fuzzy fuzzy was a bear",
+   "ratio": 84.21052631578947,
+   "partial_ratio": 100.0,
+   "token_sort_ratio": 84.21052631578947,
+   "token_set_ratio": 100.0
+  },
+  {
+   "a": "fuzzy was a bear but not a dog",
+   "b": "fuzzy was a bear but not a cat",
+   "ratio": 90.0,
+   "partial_ratio": 94.73684210526316,
+   "token_sort_ratio": 90.0,
+   "token_set_ratio": 92.3076923076923
+  },
+  {
+   "a": "mercy",
+   "b": "mercy seat",
+   "ratio": 66.66666666666667,
+   "partial_ratio": 100.0,
+   "token_sort_ratio": 66.66666666666667,
+   "token_set_ratio": 100.0
+  },
+  {
+   "a": "kid a",
+   "b": "kid a deluxe",
+   "ratio": 58.82352941176471,
+   "partial_ratio": 100.0,
+   "token_sort_ratio": 58.82352941176471,
+   "token_set_ratio": 100.0
+  },
+  {
+   "a": "the body & cel genesis",
+   "b": "cel genesis & the body",
+   "ratio": 50.0,
+   "partial_ratio": 66.66666666666667,
+   "token_sort_ratio": 100.0,
+   "token_set_ratio": 100.0
+  },
+  {
+   "a": "noizu",
+   "b": "noizu ノイズ",
+   "ratio": 71.42857142857143,
+   "partial_ratio": 100.0,
+   "token_sort_ratio": 71.42857142857143,
+   "token_set_ratio": 100.0
+  },
+  {
+   "a": "zlote przeboje",
+   "b": "złote przeboje",
+   "ratio": 92.85714285714286,
+   "partial_ratio": 92.85714285714286,
+   "token_sort_ratio": 92.85714285714286,
+   "token_set_ratio": 92.85714285714286
+  },
+  {
+   "a": "armand hammer",
+   "b": "kanye west",
+   "ratio": 34.78260869565217,
+   "partial_ratio": 40.0,
+   "token_sort_ratio": 34.78260869565217,
+   "token_set_ratio": 34.78260869565217
+  },
+  {
+   "a": "",
+   "b": "",
+   "ratio": 100.0,
+   "partial_ratio": 100.0,
+   "token_sort_ratio": 100.0,
+   "token_set_ratio": 0.0
+  },
+  {
+   "a": "abc",
+   "b": "",
+   "ratio": 0.0,
+   "partial_ratio": 0.0,
+   "token_sort_ratio": 0.0,
+   "token_set_ratio": 0.0
+  },
+  {
+   "a": "year of the rooster",
+   "b": "grass can move stones part 3 year of the rooster",
+   "ratio": 56.71641791044777,
+   "partial_ratio": 100.0,
+   "token_sort_ratio": 56.71641791044777,
+   "token_set_ratio": 100.0
+  },
+  {
+   "a": "radiohead",
+   "b": "radiohead & thom yorke",
+   "ratio": 58.06451612903225,
+   "partial_ratio": 100.0,
+   "token_sort_ratio": 58.06451612903225,
+   "token_set_ratio": 100.0
+  },
+  {
+   "a": "a b c d",
+   "b": "d c b a",
+   "ratio": 42.85714285714286,
+   "partial_ratio": 54.54545454545454,
+   "token_sort_ratio": 100.0,
+   "token_set_ratio": 100.0
+  },
+  {
+   "a": "lot",
+   "b": "lotu",
+   "ratio": 85.71428571428572,
+   "partial_ratio": 100.0,
+   "token_sort_ratio": 85.71428571428572,
+   "token_set_ratio": 85.71428571428571
+  }
+ ],
+ "normalize": [
+  {
+   "in": "Kwartet Błoto zaskoczył mnie płytą „Spirala”.",
+   "out": "kwartet bloto zaskoczyl mnie plyta spirala."
+  },
+  {
+   "in": "  ZAŻÓŁĆ   gęślą\tjaźń  ",
+   "out": "zazolc gesla jazn"
+  },
+  {
+   "in": "«Let Them Eat Chaos»",
+   "out": "let them eat chaos"
+  },
+  {
+   "in": "Café del Mar – ‘Volume’ `1`",
+   "out": "cafe del mar – volume 1"
+  },
+  {
+   "in": "noizu ノイズ",
+   "out": "noizu ノイス"
+  }
+ ],
+ "titles": [
+  {
+   "in": "OK Computer (Deluxe Edition)",
+   "clean": "OK Computer",
+   "norm": "ok computer",
+   "variants": [
+    [
+     "OK Computer",
+     1.0
+    ]
+   ]
+  },
+  {
+   "in": "Abbey Road - 2019 Remaster",
+   "clean": "Abbey Road",
+   "norm": "abbey road",
+   "variants": [
+    [
+     "Abbey Road",
+     1.0
+    ]
+   ]
+  },
+  {
+   "in": "Basta",
+   "clean": "Basta",
+   "norm": "basta",
+   "variants": [
+    [
+     "Basta",
+     1.0
+    ]
+   ]
+  },
+  {
+   "in": "Kid A (Deluxe)",
+   "clean": "Kid A",
+   "norm": "kid a",
+   "variants": [
+    [
+     "Kid A",
+     1.0
+    ]
+   ]
+  },
+  {
+   "in": "Grass Can Move Stones Part 3: Year of the Rooster",
+   "clean": "Grass Can Move Stones Part 3: Year of the Rooster",
+   "norm": "grass can move stones part 3  year of the rooster",
+   "variants": [
+    [
+     "Grass Can Move Stones Part 3: Year of the Rooster",
+     1.0
+    ],
+    [
+     "Year of the Rooster",
+     0.97
+    ],
+    [
+     "Grass Can Move Stones Part 3",
+     0.9
+    ]
+   ]
+  },
+  {
+   "in": "Live – At the Roundhouse",
+   "clean": "Live – At the Roundhouse",
+   "norm": "live   at the roundhouse",
+   "variants": [
+    [
+     "Live – At the Roundhouse",
+     1.0
+    ],
+    [
+     "At the Roundhouse",
+     0.97
+    ],
+    [
+     "Live",
+     0.9
+    ]
+   ]
+  },
+  {
+   "in": "Side A / Side B",
+   "clean": "Side A / Side B",
+   "norm": "side a   side b",
+   "variants": [
+    [
+     "Side A / Side B",
+     1.0
+    ],
+    [
+     "Side B",
+     0.97
+    ],
+    [
+     "Side A",
+     0.9
+    ]
+   ]
+  },
+  {
+   "in": "Złote przeboje [Edycja specjalna]",
+   "clean": "Złote przeboje",
+   "norm": "zlote przeboje",
+   "variants": [
+    [
+     "Złote przeboje",
+     1.0
+    ]
+   ]
+  },
+  {
+   "in": "X: Y",
+   "clean": "X: Y",
+   "norm": "x  y",
+   "variants": [
+    [
+     "X: Y",
+     1.0
+    ]
+   ]
+  },
+  {
+   "in": "Blue (40th Anniversary) - Bonus",
+   "clean": "Blue - Bonus",
+   "norm": "blue   bonus",
+   "variants": [
+    [
+     "Blue - Bonus",
+     1.0
+    ],
+    [
+     "Bonus",
+     0.97
+    ],
+    [
+     "Blue",
+     0.9
+    ]
+   ]
+  }
+ ],
+ "artists": [
+  {
+   "in": "The Body and Cel Genesis",
+   "norm": "the body & cel genesis"
+  },
+  {
+   "in": "Kayah i Bregović",
+   "norm": "kayah & bregovic"
+  },
+  {
+   "in": "Artist feat. Guest",
+   "norm": "artist & guest"
+  },
+  {
+   "in": "Malcolm X",
+   "norm": "malcolm &"
+  },
+  {
+   "in": "A x B",
+   "norm": "a & b"
+  },
+  {
+   "in": "Łąki Łan",
+   "norm": "laki lan"
+  },
+  {
+   "in": "Simon & Garfunkel",
+   "norm": "simon & garfunkel"
+  },
+  {
+   "in": "Kasia oraz Zbyszek",
+   "norm": "kasia & zbyszek"
+  },
+  {
+   "in": "Iggy and the Stooges",
+   "norm": "iggy & the stooges"
+  }
+ ],
+ "queries": [
+  {
+   "artist": "Fucked Up",
+   "album": "Grass Can Move Stones Part 3: Year of the Rooster",
+   "queries": [
+    "album:\"Grass Can Move Stones Part 3: Year of the Rooster\" artist:\"Fucked Up\"",
+    "Fucked Up Grass Can Move Stones Part 3: Year of the Rooster",
+    "album:\"Year of the Rooster\" artist:\"Fucked Up\"",
+    "Fucked Up Year of the Rooster",
+    "album:\"Grass Can Move Stones Part 3\" artist:\"Fucked Up\"",
+    "Fucked Up Grass Can Move Stones Part 3",
+    "album:\"Grass Can Move Stones Part 3: Year of the Rooster\"",
+    "artist:\"Fucked Up\""
+   ]
+  },
+  {
+   "artist": "Say \"Hi\"",
+   "album": "Basta",
+   "queries": [
+    "album:\"Basta\" artist:\"Say Hi\"",
+    "Say Hi Basta",
+    "album:\"Basta\"",
+    "artist:\"Say Hi\""
+   ]
+  }
+ ],
+ "scores": [
+  {
+   "artist": "Cult of Luna",
+   "album": "The Long Road North",
+   "year": 2022,
+   "cand": {
+    "id": "The Long Road North",
+    "name": "The Long Road North",
+    "artists": [
+     "Cult of Luna"
+    ],
+    "year": 2022,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:The Long Road North",
+    "url": ""
+   },
+   "score": 102.0
+  },
+  {
+   "artist": "The Body & Cel Genesis",
+   "album": "Some Title",
+   "year": null,
+   "cand": {
+    "id": "Some Title",
+    "name": "Some Title",
+    "artists": [
+     "The Body",
+     "Cel Genesis"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Some Title",
+    "url": ""
+   },
+   "score": 101.0
+  },
+  {
+   "artist": "The Body and Cel Genesis",
+   "album": "Some Title",
+   "year": null,
+   "cand": {
+    "id": "Some Title",
+    "name": "Some Title",
+    "artists": [
+     "The Body",
+     "Cel Genesis"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Some Title",
+    "url": ""
+   },
+   "score": 101.0
+  },
+  {
+   "artist": "Laki Lan",
+   "album": "Zlote przeboje",
+   "year": null,
+   "cand": {
+    "id": "Złote Przeboje",
+    "name": "Złote Przeboje",
+    "artists": [
+     "Łąki Łan"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Złote Przeboje",
+    "url": ""
+   },
+   "score": 101.0
+  },
+  {
+   "artist": "Radiohead",
+   "album": "Kid A",
+   "year": 2000,
+   "cand": {
+    "id": "Kid A",
+    "name": "Kid A",
+    "artists": [
+     "Radiohead"
+    ],
+    "year": 2000,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Kid A",
+    "url": ""
+   },
+   "score": 102.0
+  },
+  {
+   "artist": "Radiohead",
+   "album": "Kid A",
+   "year": 2000,
+   "cand": {
+    "id": "Kid A (Deluxe)",
+    "name": "Kid A (Deluxe)",
+    "artists": [
+     "Radiohead"
+    ],
+    "year": 2000,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Kid A (Deluxe)",
+    "url": ""
+   },
+   "score": 100.5
+  },
+  {
+   "artist": "Radiohead",
+   "album": "Kid A",
+   "year": 2000,
+   "cand": {
+    "id": "Kid A",
+    "name": "Kid A",
+    "artists": [
+     "Radiohead"
+    ],
+    "year": 2000,
+    "totalTracks": 10,
+    "albumType": "compilation",
+    "uri": "spotify:album:Kid A",
+    "url": ""
+   },
+   "score": 98.0
+  },
+  {
+   "artist": "Radiohead",
+   "album": "Kid A",
+   "year": 1990,
+   "cand": {
+    "id": "Kid A",
+    "name": "Kid A",
+    "artists": [
+     "Radiohead"
+    ],
+    "year": 2000,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Kid A",
+    "url": ""
+   },
+   "score": 99.0
+  },
+  {
+   "artist": "Fucked Up",
+   "album": "Grass Can Move Stones Part 3: Year of the Rooster",
+   "year": null,
+   "cand": {
+    "id": "Year of the Rooster",
+    "name": "Year of the Rooster",
+    "artists": [
+     "Fucked Up"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Year of the Rooster",
+    "url": ""
+   },
+   "score": 99.3
+  },
+  {
+   "artist": "Fucked Up",
+   "album": "Grass Can Move Stones Part 3: Year of the Rooster",
+   "year": null,
+   "cand": {
+    "id": "Year of the Monkey",
+    "name": "Year of the Monkey",
+    "artists": [
+     "Fucked Up"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Year of the Monkey",
+    "url": ""
+   },
+   "score": 84.4
+  },
+  {
+   "artist": ")))echo~echo(((",
+   "album": "noizu",
+   "year": null,
+   "cand": {
+    "id": "noizu ノイズ",
+    "name": "noizu ノイズ",
+    "artists": [
+     ")))echo~echo((("
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:noizu ノイズ",
+    "url": ""
+   },
+   "score": 96.6
+  },
+  {
+   "artist": "Armand Hammer",
+   "album": "Mercy",
+   "year": null,
+   "cand": {
+    "id": "Mercy Seat",
+    "name": "Mercy Seat",
+    "artists": [
+     "Nick Cave"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Mercy Seat",
+    "url": ""
+   },
+   "score": 59.8
+  },
+  {
+   "artist": "Armand Hammer",
+   "album": "Mercy",
+   "year": null,
+   "cand": {
+    "id": "Mercy",
+    "name": "Mercy",
+    "artists": [
+     "Kanye West"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Mercy",
+    "url": ""
+   },
+   "score": 71.7
+  },
+  {
+   "artist": "Kayah",
+   "album": "Kayah & Bregović",
+   "year": null,
+   "cand": {
+    "id": "Kayah & Bregović",
+    "name": "Kayah & Bregović",
+    "artists": [
+     "Kayah",
+     "Goran Bregović"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Kayah & Bregović",
+    "url": ""
+   },
+   "score": 101.0
+  },
+  {
+   "artist": "Katarzyna Nosowska",
+   "album": "Basta",
+   "year": null,
+   "cand": {
+    "id": "Basta",
+    "name": "Basta",
+    "artists": [
+     "Nosowska"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Basta",
+    "url": ""
+   },
+   "score": 101.0
+  },
+  {
+   "artist": "Kate Tempest",
+   "album": "Let Them Eat Chaos",
+   "year": 2016,
+   "cand": {
+    "id": "Let Them Eat Chaos",
+    "name": "Let Them Eat Chaos",
+    "artists": [
+     "Kae Tempest"
+    ],
+    "year": 2016,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Let Them Eat Chaos",
+    "url": ""
+   },
+   "score": 100.0
+  },
+  {
+   "artist": "Błoto",
+   "album": "Spirala",
+   "year": null,
+   "cand": {
+    "id": "Spirala",
+    "name": "Spirala",
+    "artists": [
+     "Błoto"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "single",
+    "uri": "spotify:album:Spirala",
+    "url": ""
+   },
+   "score": 100.0
+  },
+  {
+   "artist": "Taco Hemingway",
+   "album": "Café Belga",
+   "year": 2018,
+   "cand": {
+    "id": "Café Belga",
+    "name": "Café Belga",
+    "artists": [
+     "Taco Hemingway"
+    ],
+    "year": 2018,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Café Belga",
+    "url": ""
+   },
+   "score": 102.0
+  },
+  {
+   "artist": "Swans",
+   "album": "The Seer",
+   "year": null,
+   "cand": {
+    "id": "The Seer - 2019 Remaster",
+    "name": "The Seer - 2019 Remaster",
+    "artists": [
+     "Swans"
+    ],
+    "year": 2026,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:The Seer - 2019 Remaster",
+    "url": ""
+   },
+   "score": 99.5
+  },
+  {
+   "artist": "Nick Cave & The Bad Seeds",
+   "album": "Wild God",
+   "year": 2024,
+   "cand": {
+    "id": "Wild God",
+    "name": "Wild God",
+    "artists": [
+     "Nick Cave & The Bad Seeds"
+    ],
+    "year": 2024,
+    "totalTracks": 10,
+    "albumType": "album",
+    "uri": "spotify:album:Wild God",
+    "url": ""
+   },
+   "score": 102.0
+  }
+ ],
+ "best": [
+  {
+   "artist": "Radiohead",
+   "album": "Kid A",
+   "year": 2000,
+   "cands": [
+    {
+     "id": "d",
+     "name": "Kid A (Deluxe)",
+     "artists": [
+      "Radiohead"
+     ],
+     "year": 2000,
+     "totalTracks": 10,
+     "albumType": "album",
+     "uri": "spotify:album:d",
+     "url": ""
+    },
+    {
+     "id": "c",
+     "name": "Kid A",
+     "artists": [
+      "Radiohead"
+     ],
+     "year": 2000,
+     "totalTracks": 10,
+     "albumType": "compilation",
+     "uri": "spotify:album:c",
+     "url": ""
+    },
+    {
+     "id": "r",
+     "name": "Kid A",
+     "artists": [
+      "Radiohead"
+     ],
+     "year": 2000,
+     "totalTracks": 10,
+     "albumType": "album",
+     "uri": "spotify:album:r",
+     "url": ""
+    }
+   ],
+   "bestId": "r",
+   "score": 102.0
+  },
+  {
+   "artist": "Fucked Up",
+   "album": "Grass Can Move Stones Part 3: Year of the Rooster",
+   "year": null,
+   "cands": [
+    {
+     "id": "m",
+     "name": "Year of the Monkey",
+     "artists": [
+      "Fucked Up"
+     ],
+     "year": 2026,
+     "totalTracks": 10,
+     "albumType": "album",
+     "uri": "spotify:album:m",
+     "url": ""
+    },
+    {
+     "id": "r",
+     "name": "Year of the Rooster",
+     "artists": [
+      "Fucked Up"
+     ],
+     "year": 2026,
+     "totalTracks": 10,
+     "albumType": "album",
+     "uri": "spotify:album:r",
+     "url": ""
+    }
+   ],
+   "bestId": "r",
+   "score": 99.3
+  },
+  {
+   "artist": "Armand Hammer",
+   "album": "Mercy",
+   "year": null,
+   "cands": [
+    {
+     "id": "s",
+     "name": "Mercy Seat",
+     "artists": [
+      "Nick Cave"
+     ],
+     "year": 2026,
+     "totalTracks": 10,
+     "albumType": "album",
+     "uri": "spotify:album:s",
+     "url": ""
+    },
+    {
+     "id": "k",
+     "name": "Mercy",
+     "artists": [
+      "Kanye West"
+     ],
+     "year": 2026,
+     "totalTracks": 10,
+     "albumType": "album",
+     "uri": "spotify:album:k",
+     "url": ""
+    }
+   ],
+   "bestId": "k",
+   "score": 71.7
+  }
+ ],
+ "evidence": {
+  "text": "Kwartet Błoto zaskoczył mnie płytą „Spirala”. To najlepsze od czasu debiutu. Na «Ghosts of Paradise» Kate Tempest wraca do rapu. Dla porównania warto odświeżyć «Let Them Eat Chaos».\nWcześniej w tym miesiącu Taco Hemingway zagrał w Spodku.",
+  "cases": [
+   {
+    "artist": "Błoto",
+    "album": "Spirala",
+    "evidence": "zaskoczył mnie płytą «Spirala»",
+    "ok": true
+   },
+   {
+    "artist": "Błoto",
+    "album": "Nieistniejący",
+    "evidence": "Nagrali też album Nieistniejący w Paryżu",
+    "ok": false
+   },
+   {
+    "artist": "Kate Tempest",
+    "album": "Ghosts of Paradise",
+    "evidence": "Na Ghosts of Paradise Kate Tempest wraca do rapu",
+    "ok": true
+   },
+   {
+    "artist": "Kate Tempest",
+    "album": "Let Them Eat Chaos",
+    "evidence": "warto odswiezyc Let Them Eat Chaos, mowie wam",
+    "ok": true
+   },
+   {
+    "artist": "Kate Tempest",
+    "album": "Let Them Eat Chaos",
+    "evidence": "coś zupełnie innego",
+    "ok": true
+   },
+   {
+    "artist": "Taco Hemingway",
+    "album": "Spodek",
+    "evidence": "Taco Hemingway zagrał w Spodku na koncercie",
+    "ok": false
+   },
+   {
+    "artist": "X",
+    "album": "AB",
+    "evidence": "zupełnie nie ma",
+    "ok": false
+   }
+  ]
+ }
+}

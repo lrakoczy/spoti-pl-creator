@@ -1,8 +1,6 @@
-.env
-.secrets/
-.cache-spotify
-.venv/
-__pycache__/
-*.pyc
-.pytest_cache/
-tests/fixtures/*.txt
+node_modules/
+dist/
+# private key of the extension (manifest.json holds only the public part)
+key.pem
+# article text used by the live test (copyrighted, stays local)
+src/test/fixtures/*.txt
